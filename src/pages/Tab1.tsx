@@ -1,16 +1,12 @@
 import {
   IonContent,
   IonPage,
-  IonItem,
-  IonLabel,
   IonInput,
   IonButton,
   IonText
 } from '@ionic/react';
-
 import { useState } from 'react';
 import { useHistory } from 'react-router-dom';
-
 import './Tab1.css';
 
 const Tab1: React.FC = () => {
@@ -18,64 +14,70 @@ const Tab1: React.FC = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
   const login = () => {
-    console.log(email, password);
-    // luego conectas con backend
+    if (!email || !password) {
+      setError('Por favor completa todos los campos 💙');
+      return;
+    }
+
+    setError('');
     history.push('/tab2');
   };
 
   return (
-    <IonPage className="login-page">
-      <IonContent fullscreen>
-        <div className="login-container">
+    <IonPage>
+      <IonContent fullscreen className="login-page">
+        <div className="login-wrapper">
           <div className="login-card">
 
-            {/* Mensaje emocional */}
-            <IonText className="emotion-greeting">
-              💙EMOTIAPP💙
+            <IonText className="app-title">💙 EMOTIAPP 💙</IonText>
+            <IonText className="app-subtitle">
+              Inicia sesión y cuida tus emociones
             </IonText>
 
-            <IonText className="emotion-subtitle">
-              Inicia Sesión
-            </IonText>
+            <IonInput
+              className="login-input"
+              label="Correo electrónico"
+              labelPlacement="stacked"
+              placeholder="usuario@correo.com"
+              type="email"
+              value={email}
+              onIonChange={e => setEmail(e.detail.value ?? '')}
+            />
 
-            {/* Inputs */}
-            <IonItem className="emotion-input">
-              <IonLabel position="floating">Correo electrónico</IonLabel>
-              <IonInput
-                type="email"
-                value={email}
-                onIonChange={e => setEmail(e.detail.value!)}
-              />
-            </IonItem>
+            <IonInput
+              className="login-input"
+              label="Contraseña"
+              labelPlacement="stacked"
+              placeholder="••••••••"
+              type="password"
+              value={password}
+              onIonChange={e => setPassword(e.detail.value ?? '')}
+            />
 
-            <IonItem className="emotion-input">
-              <IonLabel position="floating">Contraseña</IonLabel>
-              <IonInput
-                type="password"
-                value={password}
-                onIonChange={e => setPassword(e.detail.value!)}
-              />
-            </IonItem>
+            {error && (
+              <IonText color="danger" className="error-text">
+                {error}
+              </IonText>
+            )}
 
-            {/* Botón */}
             <IonButton
               expand="block"
-              className="login-button"
+              className="login-btn"
               onClick={login}
             >
-              Entrar a EmotiApp
+              ENTRAR A EMOTIAPP
             </IonButton>
 
-            {/* Registro */}
             <IonText className="register-text">
-              ¿Es tu primera vez aquí?
+              ¿Es tu primera vez aquí?{' '}
               <span
                 className="register-link"
                 onClick={() => history.push('/register')}
               >
-                {' '}Crea tu cuenta 🌱
+                Crea tu cuenta 🌱
               </span>
             </IonText>
 

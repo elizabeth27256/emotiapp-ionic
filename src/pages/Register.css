@@ -1,0 +1,76 @@
+/* Fondo rosado igual al login */
+.register-page {
+  --background: radial-gradient(
+    circle at top left,
+    #ff7ab6,
+    #ec4899,
+    #a855f7
+  );
+}
+
+/* Centrado */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Tarjeta */
+.register-card {
+  width: 92%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 34px 28px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Títulos */
+.register-title {
+  display: block;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ec4899;
+  margin-bottom: 6px;
+}
+
+.register-subtitle {
+  display: block;
+  text-align: center;
+  margin-bottom: 26px;
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+/* Inputs */
+.register-input {
+  --background: #f3f4f6;
+  --color: #111827;
+  --border-radius: 14px;
+  margin-bottom: 16px;
+  padding: 8px;
+}
+
+.register-input::part(label) {
+  color: #374151;
+  font-weight: 500;
+}
+
+/* Error */
+.register-error {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Botón */
+.register-button {
+  height: 50px;
+  margin-top: 12px;
+  font-size: 1rem;
+  --border-radius: 14px;
+  --background: linear-gradient(135deg, #ec4899, #a855f7);
+}
